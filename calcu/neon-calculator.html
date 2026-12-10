@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16"><title>Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--text:#edf5ff;--muted:#8294b0;--cyan:#42f5e6;--blue:#4e9dff;--violet:#a78bfa;--line:rgba(110,170,255,.17)}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;display:grid;place-items:center;padding:25px 15px;color:var(--text);font-family:"Space Grotesk",sans-serif;background:radial-gradient(ellipse at 15% 15%,rgba(36,105,220,.2),transparent 35%),radial-gradient(ellipse at 85% 80%,rgba(135,75,255,.15),transparent 32%),linear-gradient(145deg,#070b16,#0a1020 55%,#080b16);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(112,160,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(112,160,220,.08) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.shell{width:min(100%,430px);position:relative}.ambient{position:absolute;inset:8% -10%;z-index:-1;border-radius:50%;background:linear-gradient(120deg,rgba(66,245,230,.16),rgba(167,139,250,.15));filter:blur(75px)}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:0 5px 15px}.brand{font-size:.78rem;letter-spacing:.22em;font-weight:700}.brand b{color:var(--cyan)}.status{color:var(--cyan);font:500 .65rem "DM Mono",monospace;letter-spacing:.12em}.status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.calculator{padding:23px;border:1px solid rgba(105,170,255,.24);border-radius:27px;background:linear-gradient(145deg,rgba(18,30,54,.93),rgba(8,14,29,.96));box-shadow:0 30px 100px #0008,0 0 25px #42f5e629,0 0 70px #4e9dff14;backdrop-filter:blur(22px);position:relative;overflow:hidden}.calculator:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+.screen{min-height:142px;padding:16px 5px 20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;border-bottom:1px solid var(--line);margin-bottom:19px;overflow:hidden}.screen-label{color:var(--muted);font:500 .65rem "DM Mono",monospace;letter-spacing:.16em;align-self:flex-start}.previous{width:100%;min-height:25px;margin-top:13px;text-align:right;color:#7184a3;font:.95rem "DM Mono",monospace;overflow-wrap:anywhere}.display{width:100%;text-align:right;color:var(--text);font:500 clamp(2.1rem,9vw,3.1rem) "DM Mono",monospace;letter-spacing:-.06em;overflow-wrap:anywhere;line-height:1.2;text-shadow:0 0 22px #42f5e622}.display.error{color:#ff6b91;font-size:2rem}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}button{min-width:0;height:66px;border:1px solid rgba(125,165,220,.13);border-radius:16px;color:#dceaff;background:rgba(28,43,69,.65);cursor:pointer;font:500 1.18rem "DM Mono",monospace;transition:transform .16s,background .16s,border-color .16s,box-shadow .16s;user-select:none}button:hover{transform:translateY(-2px);border-color:#42f5e670;background:rgba(36,65,91,.82);box-shadow:0 7px 20px #0003}button:active{transform:scale(.96)}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.utility{color:#8fb8e9;background:#35537c3d}.operator{color:var(--cyan);background:#17707426;border-color:#42f5e629}.danger{color:#ff8eaa;background:#8c2b4b26;border-color:#ff6b9129}.equals{color:#06151b;font-weight:700;border:0;background:linear-gradient(135deg,var(--cyan),#7dc7ff);box-shadow:0 8px 25px #42f5e62e}.equals:hover{background:linear-gradient(135deg,#8ffff4,#9bd6ff);box-shadow:0 10px 30px #42f5e647}.zero{grid-column:span 2}.bottom-note{display:flex;justify-content:space-between;color:#647895;font:.62rem "DM Mono",monospace;letter-spacing:.08em;margin:17px 5px 0}.hint{color:#8093b0;text-align:center;font-size:.72rem;margin-top:15px}
+@media(max-width:380px){.calculator{padding:17px;border-radius:22px}.keypad{gap:8px}button{height:59px;border-radius:13px}}@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style></head>
+<body><main class="shell"><div class="ambient"></div><div class="topline"><div class="brand">NEON <b>//</b> CALC</div><div class="status">SYSTEM ONLINE</div></div>
+<section class="calculator" aria-label="Calculator"><div class="screen" aria-live="polite"><div class="screen-label">DISPLAY / OUTPUT</div><div class="previous" id="previous"></div><div class="display" id="display">0</div></div>
+<div class="keypad" id="keypad">
+<button class="danger" data-action="clear">AC</button><button class="utility" data-action="delete">DEL</button><button class="utility" data-value="%">%</button><button class="operator" data-value="÷">÷</button>
+<button data-value="7">7</button><button data-value="8">8</button><button data-value="9">9</button><button class="operator" data-value="×">×</button>
+<button data-value="4">4</button><button data-value="5">5</button><button data-value="6">6</button><button class="operator" data-value="−">−</button>
+<button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button class="operator" data-value="+">+</button>
+<button class="utility" data-action="sign">+/−</button><button class="zero" data-value="0">0</button><button data-value=".">.</button><button class="equals" data-action="equals">=</button>
+</div></section><div class="bottom-note"><span>PRECISION ENGINE v1.0</span><span>DESIGNED BY SHIVAM</span></div><p class="hint">Keyboard supported · Press Esc to clear</p></main>
+<script>
+const display=document.getElementById("display"),previous=document.getElementById("previous"),keypad=document.getElementById("keypad");
+let current="0",stored=null,operator=null,shouldReset=false,expression="";
+function update(){display.textContent=current;display.classList.remove("error");previous.textContent=expression}
+function format(n){if(!Number.isFinite(n))return"Error";return String(Number.parseFloat(n.toPrecision(12)))}
+function inputNumber(v){if(shouldReset){current=v==="."?"0.":v;shouldReset=false}else if(v==="."&&current.includes("."))return;else if(current==="0"&&v!==".")current=v;else if(current==="-0"&&v!==".")current="-"+v;else current+=v;update()}
+function chooseOperator(op){if(!Number.isFinite(Number(current)))return;if(operator&&!shouldReset)calculate();stored=Number(current);operator=op;expression=`${format(stored)} ${op}`;shouldReset=true;update()}
+function calculate(){if(operator===null||stored===null)return;const second=Number(current);let result;switch(operator){case"+":result=stored+second;break;case"−":result=stored-second;break;case"×":result=stored*second;break;case"÷":if(second===0){current="Cannot divide by zero";display.textContent=current;display.classList.add("error");expression="";stored=null;operator=null;shouldReset=true;previous.textContent="";return}result=stored/second;break}expression=`${format(stored)} ${operator} ${format(second)} =`;current=format(result);stored=null;operator=null;shouldReset=true;update()}
+function clearAll(){current="0";stored=null;operator=null;shouldReset=false;expression="";update()}
+function deleteLast(){if(shouldReset||current.length<=1||current==="Cannot divide by zero")current="0";else current=current.slice(0,-1);shouldReset=false;update()}
+function percent(){current=format(Number(current)/100);update()}
+function toggleSign(){if(current==="0")return;current=current.startsWith("-")?current.slice(1):"-"+current;update()}
+function action(a){if(a==="clear")clearAll();if(a==="delete")deleteLast();if(a==="equals")calculate();if(a==="sign")toggleSign()}
+keypad.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.value!==undefined){const v=b.dataset.value;if("0123456789.".includes(v)&&v.length===1)inputNumber(v);else if(v==="%")percent();else chooseOperator(v)}else action(b.dataset.action)});
+document.addEventListener("keydown",e=>{const k=e.key;if(/^[0-9.]$/.test(k)){inputNumber(k);return}if(k==="Enter"||k==="="){e.preventDefault();calculate();return}if(k==="Backspace"){deleteLast();return}if(k==="Escape"){clearAll();return}const ops={"+":"+","-":"−","*":"×","/":"÷"};if(ops[k])chooseOperator(ops[k]);else if(k==="%")percent()});
+update();
+</script></body></html>
